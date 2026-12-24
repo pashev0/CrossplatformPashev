@@ -1,0 +1,75 @@
+<dialog #modal (cancel)="cancel($event)">
+  <form #form="ngForm" (ngSubmit)="form.valid && save()" class="stack">
+    <div class="between">
+      <h2>{{ draft.entity ? 'Изменить' : 'Добавить' }} {{ label }}</h2>
+      <button type="button" aria-label="Закрыть" [disabled]="saving" (click)="cancel()">×</button>
+    </div>
+    @if (draft.kind === 'Robots') {
+      <label
+        >Название<input
+          name="name"
+          required
+          minlength="2"
+          maxlength="80"
+          [(ngModel)]="name"
+          placeholder="Например, Robot-03"
+      /></label>
+      <label
+        >Скорость, м/с<input
+          name="speed"
+          type="number"
+          step="any"
+          min="0.1"
+          max="20"
+          required
+          [(ngModel)]="speed"
+      /></label>
+      <small>Название от 2 до 80 символов. Скорость от 0,1 до 20 м/с.</small>
+    }
+    @if (draft.kind === 'MapNodes') {
+      <div class="split">
+        <label
+          >Координата X<input name="x" type="number" required min="0" max="1000" [(ngModel)]="x"
+        /></label>
+        <label
+          >Координата Y<input name="y" type="number" required min="0" max="1000" [(ngModel)]="y"
+        /></label>
+      </div>
+      <label class="inline"><input name="wall" type="checkbox" [(ngModel)]="wall" /> Препятствие</label>
+      <small>Целые числа от 0 до 1000. Координаты должны быть уникальны.</small>
+    } @else {
+      @if (draft.kind === 'Routes') {
+        <label
+          >Робот<select name="robot" required [ngModel]="robotId" (ngModelChange)="changeRobot($event)">
+            @for (r of robots; track r.id) {
+              <option [ngValue]="r.id" [disabled]="r.status === 'Moving'">
+                {{ r.name }} · #{{ r.id }} ({{ r.x }}, {{ r.y }})
+              </option>
+            }
+          </select></label
+        >
+        <div class="hint">Старт по позиции робота · № {{ start?.id ?? '—' }}</div>
+      }
+      <label
+        >{{ draft.kind === 'Robots' ? 'Положение' : 'Цель'
+        }}<select name="cell" required [(ngModel)]="cellId">
+          <option [ngValue]="null">Выберите узел</option>
+          @for (c of cells; track c.id) {
+            @if (!c.isObstacle && (draft.kind === 'Robots' || c.id !== start?.id)) {
+              <option [ngValue]="c.id">№ {{ c.id }} · ({{ c.x }}, {{ c.y }})</option>
+            }
+          }
+        </select></label
+      >
+    }
+    @if (form.invalid || invalid) {
+      <em>Заполните поля с учётом ограничений.</em>
+    }
+    @if (error) {
+      <em role="alert">{{ error }}</em>
+    }
+    <button class="primary" [disabled]="form.invalid || invalid || saving">
+      {{ saving ? 'Сохранение…' : 'Сохранить' }}
+    </button>
+  </form>
+</dialog>

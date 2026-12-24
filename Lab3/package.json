@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "ng serve --proxy-config proxy.conf.json",
-    "build": "ng build"
+    "build": "ng build",
+    "check": "prettier --check src angular.json tsconfig.json package.json proxy.conf.json && tsc --noEmit && ng build"
   },
   "dependencies": {
     "@angular/common": "20.3.15",

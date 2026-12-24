@@ -1,0 +1,250 @@
+<div class="between head">
+  <h1>{{ title }}</h1>
+  <div class="actions">
+    <button (click)="MyMessage()">
+      нажать сюда надо
+    </button>
+    <button (click)="refresh()" [disabled]="busy"
+      aria-label="Обновить" title="Обновить">↻</button>
+
+    <button class="primary" [disabled]="busy"
+      (click)="draft = { kind, target: target?.id }">
+      ＋ {{ addLabel }}
+    </button>
+
+  </div>
+</div>
+@if (error) {
+  <p class="error" role="alert">{{ error }}</p>
+} @else if (notice) {
+  <p class="hint" role="status">{{ notice }}</p>
+}
+@if (busy) {
+  <progress aria-label="Загрузка"></progress>
+}
+@if (page === 'Map') {
+  <div class="layout">
+    <section class="panel board">
+      <div class="between">
+        <h2>Рабочее поле</h2>
+        <small>{{ data.MapNodes.length }} узлов · шаг 1 м</small>
+      </div>
+      <div class="viewport">
+        <div class="grid" [style.width.px]="width * 64" [style.height.px]="height * 64">
+          @for (c of data.MapNodes; track c.id) {
+            <button
+              class="cell"
+              [class.blocked]="c.isObstacle"
+              [class.onpath]="path.has(c.id)"
+              [class.chosen]="target?.id === c.id"
+              [style.left.px]="(c.x - minX) * 64"
+              [style.top.px]="(c.y - minY) * 64"
+              [disabled]="c.isObstacle"
+              [attr.aria-label]="'Узел ' + c.id"
+              [title]="'№ ' + c.id + ' (' + c.x + ', ' + c.y + ')'"
+              (click)="target = target?.id === c.id ? undefined : c"
+            >
+              <span>{{ c.id }}</span>
+              @if (positions.get(c.x + ',' + c.y); as robots) {
+                <b class="bot" [title]="robots[0].name"
+                  ><svg width="26" height="24" viewBox="0 0 26 24">
+                    <path d="M13 1v5M1 10v6m24-6v6" stroke="white" stroke-width="2" />
+                    <rect x="3" y="5" width="20" height="16" rx="5" fill="#fff" />
+                    <path d="M9 10v5m8-5v5" stroke="#154840" stroke-width="3" /></svg
+                  ><i>{{ robots.length > 1 ? '×' + robots.length : robots[0].id }}</i></b
+                >
+              } @else if (c.id === trip?.endNodeId) {
+                <b class="goal"></b>
+              }
+            </button>
+          }
+          <svg class="line" width="100%" height="100%">
+            <polyline
+              [attr.points]="points"
+              stroke="#13866b"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="legend">
+        <span>● Робот</span><span>━ Путь</span><span>● Финиш</span><span>▨ Препятствие</span>
+      </div>
+    </section>
+    <aside class="stack">
+      <section class="panel stack">
+        <div class="between">
+          <h2>Маршрут</h2>
+          <a routerLink="/routes">Все →</a>
+        </div>
+        @if (trip; as t) {
+          <select aria-label="Маршрут" [ngModel]="selectedId" (ngModelChange)="select($event)">
+            @for (item of data.Routes; track item.id) {
+              <option [ngValue]="item.id">
+                № {{ item.id }} · {{ robot(item.robotId)?.name }} · {{ item.startNodeId }} →
+                {{ item.endNodeId }}
+              </option>
+            }
+          </select>
+          <div class="between">
+            <span class="badge" [attr.data-state]="t.status">{{ statuses[t.status] }}</span
+            ><b>№ {{ t.startNodeId }} → № {{ t.endNodeId }}</b>
+          </div>
+          <div class="split metrics">
+            <div>
+              <small>Расстояние</small><strong>{{ t.lengthMeters }} м</strong>
+            </div>
+            <div>
+              <small>Время в пути</small
+              ><strong
+                >{{
+                  (t.lengthMeters / (robot(t.robotId)?.speedMetersPerSecond || 1)).toFixed(1)
+                }}
+                с</strong
+              >
+            </div>
+          </div>
+          <div class="path">{{ t.nodeIds.join(' → ') }}</div>
+          <ng-container *ngTemplateOutlet="commands; context: { $implicit: t }" />
+        } @else {
+          Создайте первый маршрут, выбрав цель на карте.
+        }
+      </section>
+      <section class="panel stack">
+        <div class="between">
+          <h2>Роботы</h2>
+          <a routerLink="/robots">Все →</a>
+        </div>
+        @for (r of data.Robots; track r.id) {
+          <div class="between">
+            <b>#{{ r.id }} {{ r.name }}</b
+            ><small>({{ r.x }}, {{ r.y }})</small
+            ><span class="badge" [attr.data-state]="r.status">{{ statuses[r.status] }}</span>
+          </div>
+        } @empty {
+          Нет роботов
+        }
+      </section>
+      <div class="hint">
+        @if (target) {
+          Выбрана цель № {{ target.id }} ({{ target.x }}, {{ target.y }}).
+          <button [disabled]="busy" (click)="draft = { kind, target: target.id }">Построить сюда</button>
+        } @else {
+          Выберите свободную клетку на карте, чтобы задать цель нового маршрута.
+        }
+      </div>
+    </aside>
+  </div>
+} @else {
+  <section class="panel">
+    <div class="tools">
+      <input
+        type="search"
+        aria-label="Поиск"
+        [ngModel]="query"
+        (ngModelChange)="query = $event; rememberView()"
+        placeholder="Поиск по данным"
+      />
+      <select aria-label="Статус" [ngModel]="filter" (ngModelChange)="filter = $event; rememberView()">
+        <option value="">Все статусы</option>
+        @for (s of options; track s) {
+          <option [value]="s">{{ statuses[s] }}</option>
+        }
+      </select>
+      <div class="actions">
+        <button [class.primary]="!cards" (click)="cards = false; rememberView()">☰ Таблица</button
+        ><button [class.primary]="cards" (click)="cards = true; rememberView()">▦ Карточки</button>
+      </div>
+    </div>
+    @if (visible.length === 0) {
+      <p>Записей нет. Проверьте фильтры или добавьте данные.</p>
+    } @else if (cards) {
+      <div class="cards">
+        @for (r of visible; track r.id) {
+          <article class="stack">
+            <div class="between">
+              <h2>{{ r.name }}</h2>
+              <span class="badge" [attr.data-state]="r.status">{{ statuses[r.status] }}</span>
+            </div>
+            <small>ID {{ r.id }} · {{ columns[2].label }} {{ r.position }}</small
+            ><b>{{ columns[3].label }} · {{ r.metric }}</b>
+            <ng-container *ngTemplateOutlet="actions; context: { $implicit: r }" />
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              @for (col of columns; track col.key) {
+                <th>
+                  <button (click)="sort(col.key)">
+                    {{ col.label }} {{ order === col.key ? (direction === 1 ? '↑' : '↓') : '↕' }}
+                  </button>
+                </th>
+              }
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of visible; track r.id) {
+              <tr>
+                <td>{{ r.id }}</td>
+                <td>
+                  <b>{{ r.name }}</b>
+                </td>
+                <td>{{ r.position }}</td>
+                <td>{{ r.metric }}</td>
+                <td>
+                  <span class="badge" [attr.data-state]="r.status">{{ statuses[r.status] }}</span>
+                </td>
+                <td><ng-container *ngTemplateOutlet="actions; context: { $implicit: r }" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <small>Показано {{ visible.length }} из {{ rows.length }}</small>
+  </section>
+}
+<ng-template #actions let-r
+  ><div class="actions">
+    @if (kind === 'Routes') {
+      <a routerLink="/map" [queryParams]="{ route: r.id }">На карте</a
+      ><ng-container *ngTemplateOutlet="commands; context: { $implicit: r.entity }" />
+    }
+    @if ((kind !== 'Routes' || r.status === 'Planned') && r.status !== 'Moving') {
+      <button [disabled]="busy" (click)="edit(r.id)">Изменить</button>
+    }
+    @if (r.status !== 'InProgress' && r.status !== 'Moving') {
+      <button class="danger" [disabled]="busy" (click)="remove(r.id)">Удалить</button>
+    }
+  </div></ng-template
+>
+<ng-template #commands let-t
+  ><div class="actions">
+    @if (t.status === 'Planned') {
+      <button class="primary" [disabled]="busy" (click)="command(t.id, 'start')">Запустить</button>
+    }
+    @if (t.status === 'InProgress') {
+      <button class="primary" [disabled]="busy" (click)="command(t.id, 'complete')">Завершить</button>
+    }
+    @if (t.status === 'Planned' || t.status === 'InProgress') {
+      <button [disabled]="busy" (click)="command(t.id, 'cancel')">Отменить</button>
+    }
+  </div></ng-template
+>
+@if (draft) {
+  <entity-editor
+    [draft]="draft"
+    [robots]="data.Robots"
+    [cells]="data.MapNodes"
+    (close)="draft = undefined"
+    (saved)="saved($event)"
+  />
+}
