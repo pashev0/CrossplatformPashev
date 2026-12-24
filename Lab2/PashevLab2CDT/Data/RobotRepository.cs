@@ -15,7 +15,7 @@ public interface IRobotRepository
     Result<T> Write<T>(Func<Result<T>> operation) where T : notnull;
 }
 
-public sealed class RobotRepository(RobotDbContext db) : IRobotRepository
+public class RobotRepository(RobotDbContext db) : IRobotRepository
 {
     public IReadOnlyList<T> List<T>() where T : class, IEntity =>
         db.Set<T>().AsNoTracking().OrderBy(item => item.Id).ToList();
@@ -28,7 +28,6 @@ public sealed class RobotRepository(RobotDbContext db) : IRobotRepository
     public void Add<T>(T entity) where T : class, IEntity => db.Set<T>().Add(entity);
     public void Remove<T>(T entity) where T : class, IEntity => db.Set<T>().Remove(entity);
 
-    // Проверки и изменения выполняются в одной транзакции SQLite.
     public Result<T> Write<T>(Func<Result<T>> operation) where T : notnull
     {
         using var transaction = db.Database.BeginTransaction();

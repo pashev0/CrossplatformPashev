@@ -24,7 +24,6 @@ public sealed class RobotRoute : IEntity
         EndNodeId = NodeIds[^1];
     }
 
-    // Соседние клетки разделяет один метр.
     public int LengthMeters => NodeIds.Length - 1;
     public double TravelSeconds(double speed) => LengthMeters / speed;
 

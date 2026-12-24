@@ -3,7 +3,7 @@ using PashevLab2CDT.Models;
 
 namespace PashevLab2CDT.Data;
 
-public sealed class RobotDbContext(DbContextOptions<RobotDbContext> options) : DbContext(options)
+public class RobotDbContext(DbContextOptions<RobotDbContext> options) : DbContext(options)
 {
     protected override void OnModelCreating(ModelBuilder builder)
     {
