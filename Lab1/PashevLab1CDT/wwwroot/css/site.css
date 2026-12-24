@@ -1,0 +1,48 @@
+:root {
+    font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+    color: #17362f;
+    background: #f2f6f4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { width: min(1120px, 94%); margin: 0 auto; }
+header { background: white; border-bottom: 1px solid #d5e0dc; }
+.bar, .between, .actions, nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.bar, .between { justify-content: space-between; }
+.bar { min-height: 72px; }
+.brand { font-size: 24px; font-weight: 750; color: #17362f; }
+.brand span { font-size: 14px; color: #527a6a; }
+a { color: #17684f; font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+main { flex: 1; padding: 38px 0; }
+footer { border-top: 1px solid #d5e0dc; padding: 20px 0; color: #697d76; font-size: 14px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(25px, 4vw, 36px); letter-spacing: -1px; margin-bottom: 8px; }
+h2 { font-size: 21px; }
+.heading { margin-bottom: 24px; }
+.muted, small, .heading p { color: #697d76; }
+.panel { padding: 26px; background: white; border: 1px solid #d5e0dc; border-radius: 15px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+th, td { padding: 15px 10px; text-align: left; border-bottom: 1px solid #dae4e0; }
+th { font-size: 13px; color: #527065; background: #f3f6f4; white-space: nowrap; }
+td small { display: block; }
+.actions { gap: 12px; font-size: 14px; }
+.button, button { display: inline-block; font: inherit; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.primary { background: #17684f; color: white; }
+.delete { background: #a63b34; color: white; }
+.danger, .validation, .field-validation-error { color: #a63b34; }
+.form { max-width: 720px; margin-top: 22px; }
+.fields, .columns > div { display: grid; gap: 6px; }
+.fields { gap: 9px; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+label { font-weight: 600; font-size: 14px; }
+input { font: inherit; width: 100%; padding: 10px; border: 1px solid #c9d8d1; border-radius: 7px; }
+.form .actions { margin-top: 22px; }
+.validation-summary-valid, .field-validation-valid { display: none; }
+.details { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr; gap: 13px; }
+dt { color: #597168; } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .panel { padding: 15px; }
+    main { padding: 22px 0; }
+}

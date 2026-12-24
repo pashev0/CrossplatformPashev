@@ -1,0 +1,12 @@
+@model RobotRoute
+@{
+    ViewData["Title"] = "Просмотр";
+}
+<h1>Маршрут № @Model.Id</h1>
+<section class="panel form">
+    <partial name="_Details" model="Model" />
+    <div class="actions">
+        <a class="button primary" asp-action="Edit" asp-route-id="@Model.Id">Изменить</a>
+        <a asp-action="Index">К списку</a>
+    </div>
+</section>

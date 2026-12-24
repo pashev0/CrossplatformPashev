@@ -1,0 +1,10 @@
+@model RobotRoute
+<dl class="details">
+    <dt>Маршрут</dt><dd>@Model.Name</dd>
+    <dt>Робот</dt><dd>@Model.RobotName</dd>
+    <dt>Старт</dt><dd>(@Model.StartX, @Model.StartY)</dd>
+    <dt>Цель</dt><dd>(@Model.EndX, @Model.EndY)</dd>
+    <dt>Скорость</dt><dd>@Model.Speed.ToString("0.##") м/с</dd>
+    <dt>Длина</dt><dd>@Model.CalculateLength() м</dd>
+    <dt>Расчётное время</dt><dd>@Model.CalculateTravelTime().ToString("0.##") с</dd>
+</dl>

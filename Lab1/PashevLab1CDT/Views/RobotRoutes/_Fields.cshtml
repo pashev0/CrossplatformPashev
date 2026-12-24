@@ -1,0 +1,35 @@
+@model RobotRoute
+<div asp-validation-summary="All" class="validation"></div>
+<div class="fields">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" required minlength="2" maxlength="80" />
+    <span asp-validation-for="Name"></span>
+    <label asp-for="RobotName"></label>
+    <input asp-for="RobotName" required minlength="2" maxlength="60" />
+    <span asp-validation-for="RobotName"></span>
+    <div class="columns">
+        <div>
+            <label asp-for="StartX"></label>
+            <input asp-for="StartX" required min="0" max="1000" />
+            <span asp-validation-for="StartX"></span>
+        </div>
+        <div>
+            <label asp-for="StartY"></label>
+            <input asp-for="StartY" required min="0" max="1000" />
+            <span asp-validation-for="StartY"></span>
+        </div>
+        <div>
+            <label asp-for="EndX"></label>
+            <input asp-for="EndX" required min="0" max="1000" />
+            <span asp-validation-for="EndX"></span>
+        </div>
+        <div>
+            <label asp-for="EndY"></label>
+            <input asp-for="EndY" required min="0" max="1000" />
+            <span asp-validation-for="EndY"></span>
+        </div>
+    </div>
+    <label asp-for="Speed"></label>
+    <input asp-for="Speed" type="number" step="any" min="0.1" max="20" required />
+    <span asp-validation-for="Speed"></span>
+</div>

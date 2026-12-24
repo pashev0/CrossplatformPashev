@@ -1,0 +1,40 @@
+@model IReadOnlyList<RobotRoute>
+@{
+    ViewData["Title"] = "Маршруты";
+}
+<div class="between heading">
+    <div><h1>Маршруты роботов</h1><p>Планирование перемещений по координатам</p></div>
+    <a class="button primary" asp-action="Create">+ Новый маршрут</a>
+</div>
+<section class="panel">
+    <div class="between"><h2>Список маршрутов</h2><span class="muted">Записей: @Model.Count</span></div>
+    @if (Model.Count == 0)
+    {
+        <p>Пока нет маршрутов. Создайте первый.</p>
+    }
+    else
+    {
+        <div class="scroll">
+            <table>
+                <thead><tr><th>ID</th><th>Название / робот</th><th>Начало → цель</th><th>Длина</th><th>Время</th><th>Действия</th></tr></thead>
+                <tbody>
+                    @foreach (var route in Model)
+                    {
+                        <tr>
+                            <td>@route.Id</td>
+                            <td><strong>@route.Name</strong><small>@route.RobotName</small></td>
+                            <td>(@route.StartX, @route.StartY) → (@route.EndX, @route.EndY)</td>
+                            <td>@route.CalculateLength() м</td>
+                            <td>@route.CalculateTravelTime().ToString("0.##") с</td>
+                            <td><div class="actions">
+                                <a asp-action="Details" asp-route-id="@route.Id">Просмотр</a>
+                                <a asp-action="Edit" asp-route-id="@route.Id">Изменить</a>
+                                <a class="danger" asp-action="Delete" asp-route-id="@route.Id">Удалить</a>
+                            </div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

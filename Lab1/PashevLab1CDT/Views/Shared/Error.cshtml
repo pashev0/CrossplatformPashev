@@ -1,0 +1,7 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Ошибка";
+}
+<h1>Не удалось обработать запрос</h1>
+<p>Повторите попытку. @if (Model.ShowRequestId) { <span>Код запроса: @Model.RequestId</span> }</p>
+<a asp-controller="RobotRoutes" asp-action="Index">К списку маршрутов</a>

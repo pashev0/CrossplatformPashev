@@ -1,0 +1,9 @@
+@model RobotRoute
+@{
+    ViewData["Title"] = "Создание";
+}
+<h1>Новый маршрут</h1>
+<form class="panel form" asp-action="Create" method="post">
+    <partial name="_Fields" model="Model" />
+    <div class="actions"><button class="primary" type="submit">Сохранить</button><a asp-action="Index">Отмена</a></div>
+</form>

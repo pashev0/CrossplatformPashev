@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Вектор MVC</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <div class="wrap bar">
+            <a asp-controller="RobotRoutes" asp-action="Index" class="brand">Вектор <span>MVC</span></a>
+            <nav aria-label="Основное меню">
+                <a asp-controller="RobotRoutes" asp-action="Index">Маршруты</a>
+                <a asp-controller="RobotRoutes" asp-action="Create">Создать</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap">@RenderBody()</main>
+    <footer class="wrap">ЛР 1 · Пашев А. А. · АС-23-04</footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@model RobotRoute
+@{
+    ViewData["Title"] = "Удаление";
+}
+<h1>Удалить маршрут № @Model.Id?</h1>
+<section class="panel form">
+    <partial name="_Details" model="Model" />
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div class="actions">
+            <button type="submit" class="delete">Подтвердить удаление</button>
+            <a asp-action="Index">Отмена</a>
+        </div>
+    </form>
+</section>
