@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - MvcMovie</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a class="brand" asp-controller="Home" asp-action="Index">MvcMovie</a>
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Movies" asp-action="Index">Movies</a>
+            <a asp-controller="HelloWorld" asp-action="Index">Hello World</a>
+        </nav>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="container">Пашев А.А. · АС-23-04 · Лабораторная работа № 1</footer>
+</body>
+</html>

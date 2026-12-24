@@ -1,0 +1,10 @@
+using Microsoft.AspNetCore.Mvc;
+
+namespace MvcMovie.Controllers;
+
+public class HomeController : Controller
+{
+    public IActionResult Index() => View();
+
+    public IActionResult Error() => View();
+}

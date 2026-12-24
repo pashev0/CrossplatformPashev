@@ -1,0 +1,10 @@
+@model Movie
+@{
+    ViewData["Title"] = "Create";
+}
+<h1>Create Movie</h1>
+<form asp-action="Create" method="post">
+    <partial name="_Fields" model="Model" />
+    <button class="button" type="submit">Create</button>
+    <a asp-action="Index">Cancel</a>
+</form>

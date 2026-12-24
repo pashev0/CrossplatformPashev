@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Welcome";
+    var name = ViewData["Name"] as string ?? "Guest";
+    var count = (int)(ViewData["NumTimes"] ?? 1);
+}
+<h1>Welcome</h1>
+<ul>
+@for (var i = 0; i < count; i++)
+{
+    <li>Hello @(name)!</li>
+}
+</ul>
+<a asp-action="Index">Back to Hello World</a>

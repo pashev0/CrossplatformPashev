@@ -1,0 +1,8 @@
+@model Movie
+@{
+    ViewData["Title"] = "Details";
+}
+<h1>Movie Details</h1>
+<partial name="_Details" model="Model" />
+<a class="button" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+<a asp-action="Index">Back to List</a>

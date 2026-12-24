@@ -1,0 +1,11 @@
+@model Movie
+@{
+    ViewData["Title"] = "Edit";
+}
+<h1>Edit Movie</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Fields" model="Model" />
+    <button class="button" type="submit">Save</button>
+    <a asp-action="Index">Cancel</a>
+</form>
